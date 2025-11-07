@@ -1,0 +1,90 @@
+[
+  {
+    "obra": "Obra 1",
+    "file_full": "assets/images/obra_01.jpg",
+    "file_thumb": "assets/thumbs/obra_01.jpg",
+    "ancho_px": 1200,
+    "alto_px": 1600,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 2",
+    "file_full": "assets/images/obra_02.jpg",
+    "file_thumb": "assets/thumbs/obra_02.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1088,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 3",
+    "file_full": "assets/images/obra_03.jpg",
+    "file_thumb": "assets/thumbs/obra_03.jpg",
+    "ancho_px": 1080,
+    "alto_px": 931,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 4",
+    "file_full": "assets/images/obra_04.jpg",
+    "file_thumb": "assets/thumbs/obra_04.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1057,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 5",
+    "file_full": "assets/images/obra_05.jpg",
+    "file_thumb": "assets/thumbs/obra_05.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1290,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 6",
+    "file_full": "assets/images/obra_06.jpg",
+    "file_thumb": "assets/thumbs/obra_06.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1241,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 7",
+    "file_full": "assets/images/obra_07.jpg",
+    "file_thumb": "assets/thumbs/obra_07.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1026,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 8",
+    "file_full": "assets/images/obra_08.jpg",
+    "file_thumb": "assets/thumbs/obra_08.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1112,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 9",
+    "file_full": "assets/images/obra_09.jpg",
+    "file_thumb": "assets/thumbs/obra_09.jpg",
+    "ancho_px": 715,
+    "alto_px": 895,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 10",
+    "file_full": "assets/images/obra_10.jpg",
+    "file_thumb": "assets/thumbs/obra_10.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1087,
+    "precio": ""
+  },
+  {
+    "obra": "Obra 11",
+    "file_full": "assets/images/obra_11.jpg",
+    "file_thumb": "assets/thumbs/obra_11.jpg",
+    "ancho_px": 1080,
+    "alto_px": 1094,
+    "precio": ""
+  }
+]

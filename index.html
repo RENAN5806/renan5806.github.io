@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería de Pinturas - Renan</title>
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #111827;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(247,247,251,0.7);
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .muted { color: var(--muted); font-size: 14px; }
+    .cta { display: flex; gap: 8px; align-items: center; margin-left: auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: white; border: none; border-radius: 999px;
+      padding: 10px 14px; text-decoration: none; font-weight: 600; font-size: 14px;
+    }
+    .btn.secondary { background: #2563eb; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.09); }
+    .thumb { display: block; width: 100%; height: 0; padding-bottom: 75%; position: relative; overflow: hidden; }
+    .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .info { padding: 12px 12px 14px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .price { color: var(--muted); font-size: 14px; }
+    footer { border-top: 1px solid #e5e7eb; margin-top: 24px; }
+    .footer-inner { display:flex; flex-wrap: wrap; gap: 10px; align-items:center; justify-content: space-between; }
+    .note { color: var(--muted); font-size: 13px; }
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.85);
+      display: none; align-items: center; justify-content: center; z-index: 50;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 12px; }
+    .lightbox .close { position: absolute; top: 16px; right: 16px; background: white; border: none; border-radius: 999px; padding: 8px 12px; font-weight: 700; }
+  </style>
+  <!--
+  PERSONALIZACIÓN RÁPIDA:
+  - Reemplaza los enlaces de WhatsApp e Instagram abajo con tus datos.
+  - Para cambiar los nombres de las obras o agregar precios en pesos uruguayos ($), edita el archivo data/obras.json.
+  -->
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; gap:16px; align-items:center;">
+      <div class="brand">
+        <h1>Galería de Pinturas</h1>
+        <span class="muted">por Renan</span>
+      </div>
+      <div class="cta">
+        <a class="btn" id="whatsapp" href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn secondary" id="instagram" href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <p class="note">Los precios se muestran en pesos uruguayos ($). Las obras están listadas como "Obra N" y puedes renombrarlas en data/obras.json.</p>
+      <p class="note">Para agregar más imágenes, coloca archivos en <code>assets/images</code> y miniaturas en <code>assets/thumbs</code>, luego edita <code>data/obras.json</code>.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <button class="close" onclick="document.getElementById('lightbox').classList.remove('open')">Cerrar ✕</button>
+    <img id="lightbox-img" alt="Obra ampliada">
+  </div>
+
+  <script>
+    async function loadObras() {
+      const res = await fetch('data/obras.json');
+      const obras = await res.json();
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      for (const obra of obras) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <a class="thumb" href="#" data-full="${obra.file_full}">
+            <img loading="lazy" src="${obra.file_thumb}" alt="${obra.obra}">
+          </a>
+          <div class="info">
+            <div class="title">${obra.obra}</div>
+            <div class="price">${obra.precio || ''}</div>
+          </div>`;
+        card.querySelector('.thumb').addEventListener('click', (e) => {
+          e.preventDefault();
+          const src = e.currentTarget.getAttribute('data-full');
+          const lb = document.getElementById('lightbox');
+          const img = document.getElementById('lightbox-img');
+          img.src = src;
+          img.alt = e.currentTarget.querySelector('img').alt + ' ampliada';
+          lb.classList.add('open');
+        });
+        grid.appendChild(card);
+      }
+    }
+    loadObras();
+  </script>
+</body>
+</html>
